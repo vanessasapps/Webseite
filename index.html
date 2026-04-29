@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard</title>
+    <style>
+        body {
+            background-color: #121212; /* Dark background */
+            color: #ffffff; /* Light text */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .project {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            padding: 15px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Project Dashboard</h1>
+    <div id="projectList"></div>
+    <input type="text" id="projectInput" placeholder="Enter project name">
+    <button onclick="addProject()">Add Project</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+        });
+
+        function addProject() {
+            const projectInput = document.getElementById('projectInput');
+            const projectName = projectInput.value;
+            if (projectName) {
+                let projects = JSON.parse(localStorage.getItem('projects')) || [];
+                projects.push(projectName);
+                localStorage.setItem('projects', JSON.stringify(projects));
+                projectInput.value = '';
+                loadProjects();
+            }
+        }
+
+        function loadProjects() {
+            const projectList = document.getElementById('projectList');
+            projectList.innerHTML = '';
+            const projects = JSON.parse(localStorage.getItem('projects')) || [];
+            projects.forEach((project, index) => {
+                const projectDiv = document.createElement('div');
+                projectDiv.className = 'project';
+                projectDiv.textContent = project;
+                projectList.appendChild(projectDiv);
+            });
+        }
+    </script>
+</body>
+</html>
